@@ -6,15 +6,28 @@ Requirements: Selenium, POM, explicit waits, Expected Conditions and pytest. Use
 Print the live world population count to the terminal over and over until the user presses **Ctrl+C**.
 Include a pytest HTML report.
 
+## Project structure
+```
+.gitignore
+config.py
+conftest.py
+main.py
+pages/base_page.py
+pages/population_page.py
+pytest.ini
+requirements.txt
+tests/test_population.py
+tests/test_task16.py
+```
+
 ## Setup & run
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest            # writes reports/report.html
+cp .env.example .env        # if the project uses credentials - fill it in
+python main.py                     # prints the population until you press Ctrl+C
+pytest                             # reports/report.html
 ```
 
-## Rules (from the task doc)
-- [ ] `.py` files with proper function names and comments
-- [ ] pytest HTML report generated (`reports/report.html`)
-- [ ] No real credentials committed (use `.env`)
-- [ ] Pushed to GitHub, repo URL pasted in the Zen portal
+## Notes
+- XPath only: `//div[contains(@class,'hero-cine__counter')]`.
